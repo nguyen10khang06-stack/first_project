@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body_block %}
+    {% if accAbout %}
+    {% for acc in accAbout %}
+    <!-- Page Header Start -->
+    <div class="page-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h2>About Us</h2>
+                </div>
+                <div class="col-12">
+                    <a href="">Home</a>
+                    <a href="">About Us</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+    <!-- About Start -->
+        <div class="about wow fadeInUp" data-wow-delay="0.1s">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-5 col-md-6">
+                            <div class="about-img">
+                                <img src="{% static 'img/about.jpg' %}" alt="Image">
+                            </div>
+                        </div>
+                        <div class="col-lg-7 col-md-6">
+                            <div class="section-header text-left">
+                                <p>{{acc.name}}</p>
+                                <h2>{{acc.title}}</h2>
+                            </div>
+                            <div class="about-text">
+                                <p>
+                                    {{acc.description}}
+                                </p>
+                                <a class="btn" href="{% url 'about_detail' %}">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    <!-- About End -->
+    {% endfor %}
+    {% else %}
+        <p>No access About</p>
+    {% endif %}
+{% endblock %}

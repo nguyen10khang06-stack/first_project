@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body_block %}
+
+<!-- Page Header Start -->
+<div class="page-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h2>Serivce</h2>
+            </div>
+            <div class="col-12">
+                <a href="">Home</a>
+                <a href="">Serivce</a>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Page Header End -->
+<!-- Service Start -->
+<div class="service">
+    <div class="container">
+        <div class="section-header text-center">
+            <p>Our Services</p>
+            <h2>We Provide Services</h2>
+        </div>
+        <div class="row">
+            {% if accService %}
+            {% for acc in accService %}
+
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                <a href="{% url 'service_detail' pk=acc.pk %}">
+                    <div class="service-item" class="w-100">
+                        <div class="service-img">
+                            <img src="{{acc.image}}" alt="Image">
+                            <div class="service-overlay">
+                                <p>
+                                    {{acc.description}}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="service-text">
+                            <h3>Building Construction</h3>
+                            <a class="btn" href="{{acc.image}}" data-lightbox="service">+</a>
+                        </div>
+                    </div>
+                    </a>
+            </div>
+
+            {% endfor %}
+            {% else %}
+            <p>No access Service</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+<!-- Service End -->
+
+{% endblock %}
